@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # While the Pages source is "Deploy from a branch", GitHub also publishes the
+  # raw source code after every push and replaces the app. This publishes the app
+  # again afterwards. With the source set to "GitHub Actions" it never runs.
+  workflow_run:
+    workflows: ["pages build and deployment", "pages-build-deployment"]
+    types: [completed]
 
 permissions:
   contents: read
